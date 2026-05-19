@@ -54,9 +54,7 @@ export async function POST(req: Request) {
             return;
           }
 
-          // Get the messages from the response
           const responseMessages = response.messages || [];
-          // Combine original messages with response messages
           const allMessages = appendResponseMessages({
             messages: [...messages.filter((m) => m.role !== "system")],
             responseMessages,
